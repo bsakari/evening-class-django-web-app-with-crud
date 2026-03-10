@@ -1,0 +1,21 @@
+{% extends 'products/base.html' %}
+
+{% block title %}
+    Product Payment
+{% endblock %}
+
+{% block content %}
+    <h1 class="text-info text-center">Paying for {{ product.name }} @ Ksh {{ product.price }}</h1>
+    <div class="row">
+        <div class="col-3"></div>
+        <div class="col-6">
+            <form method="post" action="{% url 'product-payment-url' product.id %}">
+                {% csrf_token %}
+                <input name="p-price" value="{{ product.price }}" type="hidden">
+                <input placeholder="Mpesa number(2547...)..." required name="phone-number" class="form-control" type="text"> <br>
+                <input class="btn btn-info" type="submit" value="Pay">
+            </form>
+        </div>
+        <div class="col-3"></div>
+    </div>
+{% endblock %} 

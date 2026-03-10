@@ -1,0 +1,44 @@
+{% extends 'products/base.html' %}
+
+{% block title %}
+    <title>All Products</title>
+{% endblock %}
+
+{% block content %}
+    <h2 class="text-center text-success">All Products</h2>
+    <div class="container">
+        <div class="row">
+            <div class="col-2"></div>
+            <div class="col-8">
+                <table class="table table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Quantity</th>
+                            <th>Size</th>
+                            <th>Price</th>
+                            <th>Delete</th>
+                            <th>Update</th>
+                            <th>Pay</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                            <tr>
+                                <td>{{ product.name }}</td>
+                                <td>{{ product.quantity }}</td>
+                                <td>{{ product.size }}</td>
+                                <td>{{ product.price }}</td>
+                                <td><a href="{% url 'delete-product-url' product.id %}" class="btn btn-danger">Delete</a></td>
+                                <td><a href="{% url 'update-product-url' product.id %}" class="btn btn-warning">Update</a></td>
+                                <td><a href="{% url 'product-payment-url' product.id %}" class="btn btn-success">Pay</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-2"></div>
+        </div>
+    </div>
+{% endblock %}
+

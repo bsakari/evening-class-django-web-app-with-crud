@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}{% endblock %}
+    {% load static %}
+    {% load crispy_forms_tags %}
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.css' %}">
+</head>
+<body>
+    <h1 class="text-info text-center">Techies Coding School</h1>
+    <a href="{% url 'home-url' %}"><button class="btn btn-primary">HOME</button></a>
+    <a href="{% url 'about-url' %}"><button class="btn btn-secondary">ABOUT</button></a>
+    <a href="{% url 'gallery-url' %}"><button class="btn btn-success">GALLERY</button></a>
+    <a href="{% url 'register-url' %}"><button class="btn btn-warning">REGISTER</button></a>
+    <a href="{% url 'login-url' %}"><button class="btn btn-danger">LOGIN</button></a>
+    <a href="{% url 'all-products-url' %}"><button class="btn btn-info">PRODUCTS</button></a>
+    <hr>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>
